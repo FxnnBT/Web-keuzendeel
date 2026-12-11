@@ -64,12 +64,13 @@ flowchart TD
 ```text
 Web-keuzendeel/
 ├── index.html
-├── schemas.html
-├── activiteiten.html
-├── artikelen.html
-├── artikel.html
-├── documenten.html
-├── contact.html
+├── includes/
+│   ├── schemas.html
+│   ├── activiteiten.html
+│   ├── artikelen.html
+│   ├── artikel.html
+│   ├── documenten.html
+│   └── contact.html
 ├── css/
 │   └── style.css
 ├── js/
