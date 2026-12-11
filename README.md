@@ -6,6 +6,7 @@ Een informatieve website voor de gemeente, mobile-first ontworpen.
 
 - **Wireframe:** [Figma](https://www.figma.com/design/YL5L5DVRO5JK7SSIRLPtUZ/Gemeente-website---wireframe-mobile-first?node-id=0-1&t=QnBDKjbXSUGrDao0-1)
 - **User stories:** [Trello](https://trello.com/b/OwbQsSrq/web-keuzendeel-gemeentewebsite)
+- **Technisch ontwerp:** [technisch-ontwerp.md](technisch-ontwerp.md)
 
 ## Planning
 
