@@ -1,0 +1,45 @@
+{
+  "schemas": [
+    {
+      "id": 1,
+      "titel": "Openingstijden stadsloket",
+      "regels": [
+        { "dag": "Maandag", "tekst": "8.00 - 18.00 uur" },
+        { "dag": "Dinsdag", "tekst": "8.00 - 18.00 uur" }
+      ]
+    }
+  ],
+  "activiteiten": [
+    {
+      "id": 1,
+      "titel": "Kerstmarkt",
+      "datum": "2026-12-19",
+      "tijd": "14:00",
+      "locatie": "Marktplein",
+      "beschrijving": "Kerstmarkt in het centrum."
+    }
+  ],
+  "artikelen": [
+    {
+      "id": 1,
+      "titel": "Nieuwe openingstijden van het stadsloket",
+      "datum": "2026-12-12",
+      "afbeelding": "img/stadsloket.jpg",
+      "alt": "De ingang van het stadsloket",
+      "tekst": "Tijdens de feestdagen is het stadsloket korter open."
+    }
+  ],
+  "documenten": [
+    {
+      "id": 1,
+      "titel": "Afvalkalender 2027",
+      "bestand": "documenten/afvalkalender-2027.pdf"
+    }
+  ],
+  "contact": {
+    "telefoon": "14 020",
+    "email": "gemeente@amsterdam.nl",
+    "adres": "Raadhuisplein 1",
+    "openingstijden": "ma t/m vr 8.00 - 18.00 uur"
+  }
+}
