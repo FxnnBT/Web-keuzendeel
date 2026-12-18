@@ -1,0 +1,488 @@
+/* font */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Kleuren: dark mode verandert alleen deze variabelen */
+:root {
+    color-scheme: light dark;
+
+    --achtergrond: #ffffff;
+    --vlak: #f2f2f2;
+    --tekst: #1a1a1a;
+    --tekst-zacht: #595959;
+    --rand: #767676;
+    --lijn: #bdbdbd;
+    --accent: #c00000;
+    --op-accent: #ffffff;
+    --plaatshouder: #d9d9d9; /* tijdelijk logo, iconen en afbeeldingen */
+
+    --zijkant: 1rem;
+    --ruimte: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --achtergrond: #121212;
+        --vlak: #242424;
+        --tekst: #f2f2f2;
+        --tekst-zacht: #bfbfbf;
+        --rand: #8c8c8c;
+        --lijn: #4d4d4d;
+        --accent: #ff6b6b;
+        --op-accent: #121212;
+        --plaatshouder: #3d3d3d;
+    }
+}
+
+/* box */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--achtergrond);
+    color: var(--tekst);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.375rem;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tekst);
+    outline-offset: 2px;
+}
+
+/* Houdt de inhoud in het midden, met maximaal 1200px breedte */
+.container {
+    width: 100%;
+    max-width: calc(75rem + 2 * var(--zijkant));
+    margin-inline: auto;
+    padding-inline: var(--zijkant);
+}
+
+.skiplink {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: var(--achtergrond);
+    transform: translateY(-200%);
+}
+
+.skiplink:focus {
+    transform: none;
+}
+
+/* header en menu */
+.header {
+    border-bottom: 1px solid var(--lijn);
+}
+
+.header-inhoud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 4rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo-beeld {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 4px;
+    background: var(--plaatshouder);
+}
+
+.menuknop {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.icoon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* De knop toont het kruisje als het menu open is */
+.menuknop[aria-expanded="false"] .icoon-sluiten,
+.menuknop[aria-expanded="true"] .icoon-menu {
+    display: none;
+}
+
+.menu {
+    display: none;
+    width: 100%;
+    padding-block: 0.5rem 1.5rem;
+}
+
+.menu.open {
+    display: block;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--lijn);
+    text-decoration: none;
+}
+
+/* Pijltje: de svg bepaalt de vorm, background de kleur */
+.menu a::after {
+    content: "";
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: currentColor;
+    mask: url("../img/pijl.svg") center / contain no-repeat;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+    color: var(--accent);
+}
+
+.menu a[aria-current="page"] {
+    font-weight: 600;
+}
+
+/* Homepage */
+.hero {
+    padding-block: 2rem;
+    background: var(--vlak);
+}
+
+.hero p {
+    margin-top: 1rem;
+    color: var(--tekst-zacht);
+}
+
+.sectie {
+    padding-block: 2rem 1rem;
+}
+
+.sectie:last-child {
+    padding-bottom: 2.5rem;
+}
+
+.sectie h2 {
+    margin-bottom: var(--ruimte);
+}
+
+.tegels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--ruimte);
+}
+
+.tegel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--vlak);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tegel::before {
+    content: "";
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--plaatshouder);
+}
+
+.tegel:hover {
+    color: var(--accent);
+}
+
+.kaarten {
+    display: grid;
+    gap: 1rem;
+}
+
+.kaart {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--lijn);
+    border-radius: 8px;
+}
+
+.kaart-beeld {
+    height: 10rem;
+    background: var(--plaatshouder);
+}
+
+.kaart-tekst {
+    padding: 1rem;
+}
+
+.kaart time {
+    color: var(--tekst-zacht);
+    font-size: 0.8125rem;
+}
+
+.kaart h3 {
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.kaart a {
+    text-decoration: none;
+}
+
+/* Maakt de hele kaart klikbaar, met maar één link */
+.kaart a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.kaart:hover a {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.kaart:focus-within {
+    outline: 3px solid var(--tekst);
+    outline-offset: 2px;
+}
+
+.kaart a:focus-visible {
+    outline: none;
+}
+
+.knop {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--op-accent);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.knop:hover {
+    text-decoration: underline;
+}
+
+/* Andere pagina's */
+.pagina {
+    padding-block: 1.5rem 2.5rem;
+}
+
+.pagina h1 {
+    margin-bottom: 1rem;
+}
+
+/* Tijdelijk: weghalen zodra de pagina inhoud heeft */
+.leeg {
+    display: grid;
+    place-items: center;
+    min-height: 25rem;
+    border: 1px dashed var(--rand);
+    border-radius: 8px;
+    background: var(--vlak);
+    color: var(--tekst-zacht);
+}
+
+/* Footer */
+.footer {
+    padding-block: 2rem 2.5rem;
+    background: var(--vlak);
+}
+
+.footer h2 {
+    font-size: 1.25rem;
+}
+
+.footer p {
+    margin-top: 0.75rem;
+}
+
+/* Tablet */
+@media (min-width: 37.5rem) {
+    :root {
+        --zijkant: 1.5rem;
+        --ruimte: 1rem;
+    }
+
+    .tegels {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .kaarten {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .knop {
+        display: inline-block;
+    }
+}
+
+/* Computer */
+@media (min-width: 60rem) {
+    :root {
+        --ruimte: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2.75rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    .logo {
+        gap: 0.75rem;
+        min-height: 5rem;
+        font-size: 1.25rem;
+    }
+
+    .logo-beeld {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .menuknop,
+    .menu a::after {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+        width: auto;
+        padding: 0;
+    }
+
+    .menu ul {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .menu a {
+        padding-block: 0.625rem;
+        border-bottom: 2px solid transparent;
+    }
+
+    .menu a[aria-current="page"] {
+        border-color: currentColor;
+    }
+
+    .hero {
+        padding-block: 4rem;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+    }
+
+    .sectie {
+        padding-block: 4rem 0;
+    }
+
+    .sectie:last-child {
+        padding-bottom: 5rem;
+    }
+
+    .tegels {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .kaarten {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .knop {
+        margin-top: 1.5rem;
+    }
+
+    .pagina {
+        padding-block: 3rem 5rem;
+    }
+
+    .pagina h1 {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer {
+        padding-block: 3rem;
+    }
+
+    .footer h2 {
+        font-size: 1.5rem;
+    }
+}

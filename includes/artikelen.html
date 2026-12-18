@@ -1,12 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artikelen - Gemeente Amsterdam</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
 </head>
-<body>
-    
+<body data-pagina="artikelen">
+    <a class="skiplink" href="#inhoud">Naar de inhoud</a>
+
+    <header class="header">
+        <div class="container header-inhoud">
+            <a class="logo" href="../index.html">
+                <span class="logo-beeld"></span>
+                Gemeente Amsterdam
+            </a>
+
+            <button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg class="icoon icoon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>
+                <svg class="icoon icoon-sluiten" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+            </button>
+
+            <nav class="menu" id="menu" aria-label="Hoofdmenu">
+                <ul>
+                    <li>
+                        <a href="schemas.html">Schema's</a>
+                    </li>
+                    <li>
+                        <a href="activiteiten.html">Activiteiten</a>
+                    </li>
+                    <li>
+                        <a href="artikelen.html" aria-current="page">Artikelen</a>
+                    </li>
+                    <li>
+                        <a href="documenten.html">Documenten</a>
+                    </li>
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inhoud" class="container pagina" tabindex="-1">
+        <h1>Artikelen</h1>
+        <div class="leeg">Hier komt de inhoud van de pagina</div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <h2>Contact</h2>
+            <p>Bel <a href="tel:14020">14 020</a>, ma t/m vr 8.00 - 18.00 uur</p>
+            <p><a href="contact.html">Alle contactgegevens</a></p>
+        </div>
+    </footer>
 </body>
 </html>

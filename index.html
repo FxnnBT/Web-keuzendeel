@@ -1,11 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gemeente Amsterdam</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
-<body>
-    
+<body data-pagina="home">
+    <a class="skiplink" href="#inhoud">Naar de inhoud</a>
+
+    <header class="header">
+        <div class="container header-inhoud">
+            <a class="logo" href="index.html">
+                <span class="logo-beeld"></span>
+                Gemeente Amsterdam
+            </a>
+
+            <button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg class="icoon icoon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg>
+                <svg class="icoon icoon-sluiten" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+            </button>
+
+            <nav class="menu" id="menu" aria-label="Hoofdmenu">
+                <ul>
+                    <li>
+                        <a href="includes/schemas.html">Schema's</a>
+                    </li>
+                    <li>
+                        <a href="includes/activiteiten.html">Activiteiten</a>
+                    </li>
+                    <li>
+                        <a href="includes/artikelen.html">Artikelen</a>
+                    </li>
+                    <li>
+                        <a href="includes/documenten.html">Documenten</a>
+                    </li>
+                    <li>
+                        <a href="includes/contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inhoud" tabindex="-1">
+        <section class="hero">
+            <div class="container">
+                <h1>Welkom bij de gemeente</h1>
+                <p>Bekijk schema's, activiteiten, artikelen en documenten.</p>
+            </div>
+        </section>
+
+        <section class="sectie">
+            <div class="container">
+                <h2>Direct naar</h2>
+                <ul class="tegels">
+                    <li><a class="tegel" href="includes/schemas.html">Schema's</a></li>
+                    <li><a class="tegel" href="includes/activiteiten.html">Activiteiten</a></li>
+                    <li><a class="tegel" href="includes/artikelen.html">Artikelen</a></li>
+                    <li><a class="tegel" href="includes/documenten.html">Documenten</a></li>
+                    <li><a class="tegel" href="includes/contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sectie">
+            <div class="container">
+                <h2>Artikelen</h2>
+                <!-- moet uit een json-bestand komen -->
+                <div class="kaarten">
+                    <article class="kaart">
+                        <div class="kaart-beeld"></div>
+                        <div class="kaart-tekst">
+                            <time datetime="2026-12-12">12 december 2026</time>
+                            <h3><a href="includes/artikel.html?id=1">Nieuwe openingstijden van het stadsloket</a></h3>
+                        </div>
+                    </article>
+                    <article class="kaart">
+                        <div class="kaart-beeld"></div>
+                        <div class="kaart-tekst">
+                            <time datetime="2026-12-09">9 december 2026</time>
+                            <h3><a href="includes/artikel.html?id=2">Werkzaamheden aan de hoofdweg: wat betekent dit voor u?</a></h3>
+                        </div>
+                    </article>
+                </div>
+                <a class="knop" href="includes/artikelen.html">Alle artikelen</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <h2>Contact</h2>
+            <p>Bel <a href="tel:14020">14 020</a>, ma t/m vr 8.00 - 18.00 uur</p>
+            <p><a href="includes/contact.html">Alle contactgegevens</a></p>
+        </div>
+    </footer>
 </body>
 </html>
