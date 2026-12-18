@@ -243,10 +243,10 @@ De websites mogen niet op elkaar lijken en niet saai zijn.
 ## 10. Bouwvolgorde
 
 - [ ] Wireframe aanpassen (zie hoofdstuk 3)
-- [ ] HTML en CSS van de homepage voor de telefoon, met vaste tekst
+- [x] HTML en CSS van de homepage voor de telefoon, met vaste tekst
 - [ ] `data.json` maken en de pagina Activiteiten laten werken
 - [ ] De andere pagina's op dezelfde manier maken
-- [ ] Tablet, computer en dark mode
+- [x] Tablet, computer en dark mode
 - [ ] Testen en fouten oplossen
 
 ## 11. Vragen aan de klant
